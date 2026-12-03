@@ -9,7 +9,12 @@ module CharMap = Map.Make (Char)
 let rainbow_map =
   let m : int CharMap.t =
     CharMap.(
-      empty |> add 'r' 6 |> add 'o' 1 |> add 'y' 2 |> add 'g' 3 |> add 'b' 4
+      empty
+      |> add 'r' 6
+      |> add 'o' 1
+      |> add 'y' 2
+      |> add 'g' 3
+      |> add 'b' 4
       |> add 'v' 5)
   in
   m
@@ -19,10 +24,7 @@ let value_of c = CharMap.find c rainbow_map
 let calculate_distance c1 c2 =
   let i1 = value_of c1 in
   let i2 = value_of c2 in
-  if i1 < i2 then
-    i2 - i1
-  else
-    6 - i1 + i2
+  if i1 < i2 then i2 - i1 else 6 - i1 + i2
 
 let rec calculate_value program answer =
   match program with
