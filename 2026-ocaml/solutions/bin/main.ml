@@ -1,1 +1,1 @@
-let () = Solutions.Problem5.solve
+let () = Solutions.Problem6.solve
